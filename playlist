@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Playlist Novi 🎧</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, Arial;
+        color: white;
+        background: linear-gradient(to top, black, orange);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .player {
+        background: rgba(0,0,0,0.7);
+        padding: 30px;
+        border-radius: 20px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .cover {
+        width: 100%;
+        border-radius: 15px;
+        margin: 15px 0;
+    }
+
+    .playlist div {
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 10px;
+        margin-top: 5px;
+    }
+
+    .playlist div:hover {
+        background: rgba(255,255,255,0.2);
+    }
+</style>
+
+</head>
+<body>
+
+<div class="player">
+    <h1>🎧 Playlist RHCP</h1>
+
+    <img id="cover" class="cover" src="https://i.imgur.com/8Km9tLL.jpg">
+
+    <p id="judul">Californication</p>
+
+    <audio id="audio" controls></audio>
+
+    <div class="playlist">
+        <div onclick="playMusic(0)">🎸 Californication</div>
+        <div onclick="playMusic(1)">🔥 Scar Tissue</div>
+        <div onclick="playMusic(2)">⚡ Can’t Stop</div>
+    </div>
+</div>
+
+<script>
+const lagu = [
+    {
+        judul: "Californication",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        cover: "https://i.imgur.com/8Km9tLL.jpg"
+    },
+    {
+        judul: "Scar Tissue",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        cover: "https://i.imgur.com/Z6XQZ6K.jpg"
+    },
+    {
+        judul: "Can’t Stop",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        cover: "https://i.imgur.com/1bX5QH6.jpg"
+    }
+];
+
+function playMusic(i){
+    const audio = document.getElementById("audio");
+    audio.src = lagu[i].src;
+    audio.play();
+
+    document.getElementById("judul").innerText = lagu[i].judul;
+    document.getElementById("cover").src = lagu[i].cover;
+}
+</script>
+
+</body>
+</html>
